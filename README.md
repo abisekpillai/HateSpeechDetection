@@ -1,4 +1,4 @@
-# Phase-1: Hate speech detection (CrewAI)
+# Hate speech detection (CrewAI)
 
 Small [CrewAI](https://github.com/joaomdmoura/crewAI) example that runs a single agent on a single task: classify input text as **hate speech** or **no hate speech**, using an LLM routed through [OpenRouter](https://openrouter.ai/).
 
@@ -51,13 +51,6 @@ Adjust the model id or base URL there if you switch providers or models.
 ## Run
 
 From the repository root:
-
-```bash
-cd agents/Phase-1
-python main.py
-```
-
-If your shell is already in `agents/Phase-1`, run:
 
 ```bash
 python main.py
