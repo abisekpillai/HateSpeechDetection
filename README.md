@@ -1,14 +1,17 @@
-# Phase-1: Hate speech detection (CrewAI)
+# Hate speech detection (CrewAI + Streamlit)
 
-Small [CrewAI](https://github.com/joaomdmoura/crewAI) example that runs a single agent on a single task: classify input text as **hate speech** or **no hate speech**, using an LLM routed through [OpenRouter](https://openrouter.ai/).
+Small [CrewAI](https://github.com/joaomdmoura/crewAI) project with a Streamlit interface for running a single hate speech detection agent. It classifies input text as **hate speech** or **no hate speech**, using an LLM routed through [OpenRouter](https://openrouter.ai/).
 
 ## Layout
 
-| File | Purpose |
-|------|---------|
+
+| File        | Purpose                                                                                                              |
+| ----------- | -------------------------------------------------------------------------------------------------------------------- |
 | `agents.py` | Loads environment variables, configures the OpenRouter-backed `LLM`, and defines the **Hate Speech Detector** agent. |
-| `tasks.py` | Defines `hate_speech_detection_task`: step-by-step instructions and `{text}` placeholder for the input. |
-| `main.py` | Builds a `Crew` with that agent and task, passes a sample string, runs `crew.kickoff`, and prints the result. |
+| `tasks.py`  | Defines `create_task(user_input)` with detection instructions and expected output format.                            |
+| `main.py`   | Exposes `run_agent(user_input)` that builds the `Crew`, executes `crew.kickoff()`, and returns the result.           |
+| `app.py`    | Streamlit app that takes user text input, calls `run_agent`, and displays the response.                              |
+
 
 ## Prerequisites
 
@@ -26,7 +29,7 @@ Create a virtual environment (optional but recommended).
 This repo does not ship a lockfile; install at least:
 
 ```bash
-pip install crewai python-dotenv
+pip install crewai python-dotenv streamlit
 ```
 
 ### Environment variables
@@ -50,21 +53,28 @@ Adjust the model id or base URL there if you switch providers or models.
 
 ## Run
 
+### Streamlit app (recommended)
+
 From the repository root:
 
 ```bash
-cd agents/Phase-1
-python main.py
+streamlit run app.py
 ```
 
-If your shell is already in `agents/Phase-1`, run:
+Then open the local Streamlit URL shown in your terminal, enter text, and click **Analyze**.
+
+### Python function usage (optional)
+
+`main.py` exposes `run_agent(user_input)` for programmatic use:
 
 ```bash
-python main.py
+python -c "from main import run_agent; print(run_agent('I hate everyone from that country'))"
 ```
-
-`main.py` currently analyzes a hard-coded sample sentence. To try your own text, change the `text` variable in `main.py` or extend the script to read from stdin or a file.
 
 ## Expected behavior
 
-The task's `expected_output` asks the model to answer with **`hate speech`** or **`no hate speech`**. The printed `Response:` line is CrewAI's consolidated output from that run.
+The task's `expected_output` asks the model to respond with:
+
+- `**hate speech**` or `**no hate speech**`
+- A brief explanation for the decision
+
