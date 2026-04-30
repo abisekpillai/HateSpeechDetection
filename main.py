@@ -1,13 +1,14 @@
 from crewai import Crew
-from tasks import hate_speech_detection_task
+from tasks import create_task
 from agents import hate_speech_detector
 
-crew = Crew(
-    agents=[hate_speech_detector],
-    tasks=[hate_speech_detection_task],
-)
+def run_agent(user_input):
+    hate_speech_detection_task = create_task(user_input)
 
-text = "That country is less intelligent and incapable of contributing to society."
+    crew = Crew(
+        agents=[hate_speech_detector],
+        tasks=[hate_speech_detection_task]
+    )
 
-result = crew.kickoff(inputs={"text": text})
-print("Response: ", result)
+    result = crew.kickoff()
+    return result
